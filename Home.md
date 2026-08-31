@@ -1,1 +1,8 @@
-Welcome to the jobsync wiki!
+# JobSync Help
+
+JobSync tracks job applications, resumes and the work you do around them. These pages cover how to use it.
+
+- [Getting Started](Getting-Started) — create an account, connect an AI provider, add your first job, and what each area of the app is for.
+- [Jobs](Jobs) — add jobs manually or by pasting a posting into AI chat, move them through the status workflow, edit, filter, export and delete them.
+
+Installation, Docker and environment variables are in the [project README](https://github.com/Gsync/jobsync#readme).
