@@ -4,7 +4,7 @@
 
 Open **Jobs** in the sidebar and click **Add Job** at the top-right of the Jobs card. Job Title, Company, Job Location and Job Source are the fields you must fill in — each is a combo box that either picks an existing entry or creates a new one as you type, and Location and Source come pre-selected with whatever you used on your last job.
 
-Job Type, Workplace Type, Status, Due Date, Salary Range and Job Description are required too, but the form opens with them already set — Job Type on its first option, Workplace Type on Onsite, Status on Draft, Due Date three days from today, Salary Range `1` and Job Description the placeholder `N/A`. You can change any of them; you cannot clear them. Genuinely optional are Job URL, the Applied switch, Date Applied, a resume and cover letter to attach, and skills.
+Job Type, Workplace Type, Status, Due Date and Job Description are required too, but the form opens with them already set — Job Type on its first option, Workplace Type on Onsite, Status on Draft, Due Date three days from today and Job Description the placeholder `N/A`. You can change any of them; you cannot clear them. Genuinely optional are Job URL, Salary Range, the Applied switch, Date Applied, a resume and cover letter to attach, and skills. Salary Range is free text: pick one of the 10,000-wide suggestions from `Under 50,000` to `300,000+`, or type your own — `$120k – $150k`, `Negotiable` — and it is saved exactly as typed and shown on the job's details page.
 
 Paste the full posting text into Job Description if you have it. The AI features — resume review, job match and cover letter generation — read that field, and a job saved with only a title and a salary gives them almost nothing to work from.
 
@@ -16,13 +16,11 @@ This requires an AI provider and model to be set under **Settings → AI Provide
 
 ## What do the job statuses mean?
 
-A job carries exactly one status from: **New**, **Draft**, **Applied**, **Interview**, **Offer**, **Rejected**, **Expired** and **Archived**. They are labels you move by hand, not a state machine — nothing stops you going from Interview back to Draft, and nothing changes a status on your behalf.
-
-*New* is where a job discovered by an automation starts. *Draft* is a job you have entered but not applied to. *Applied* through *Offer* track a live application. *Expired* is for a posting that closed before you acted; *Archived* is for anything you want out of the way without deleting it.
+A job carries exactly one status from: **New**, **Draft**, **Applied**, **Interview**, **Offer**, **Offer Accepted**, **Offer Declined**, **Rejected**, **Expired** and **Archived** — *Offer Declined* for an offer you turned down, *Rejected* for one the company turned down. They are labels you move by hand, not a state machine — nothing stops you going from Interview back to Draft, and nothing changes a status on your behalf.
 
 ## How do I change a job's status?
 
-Open the job from the Jobs list, click the **⋮** menu at the top-right of the job details, and choose **Change status** — the submenu lists every status, with the current one greyed out. The change saves immediately; there is no separate save step.
+There are two ways. In the Jobs list, click a row's status badge and pick the new status from the menu. Or open the job and use the **⋮** menu at the top-right of the job details, choosing **Change status**. Either menu lists every status with the current one greyed out, and the change saves immediately — there is no separate save step.
 
 The Add Job dialog also has a Status field, so a status can be set when you first create the job or from **Edit Job** later.
 
