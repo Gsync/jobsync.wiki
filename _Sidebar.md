@@ -10,4 +10,5 @@
 - [Automations](Automations)
 - [Tasks](Tasks)
 - [Activities](Activities)
+- [Data Backup](Backup)
 - [MCP Access](MCP)
