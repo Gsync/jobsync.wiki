@@ -11,4 +11,5 @@
 - [Tasks](Tasks)
 - [Activities](Activities)
 - [Data Backup](Backup)
+- [Upgrading to Postgres](Upgrading-To-Postgres)
 - [MCP Access](MCP)

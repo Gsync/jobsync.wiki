@@ -12,6 +12,7 @@ JobSync tracks job applications, resumes and the work you do around them. These 
 - [Tasks](Tasks) — add to-dos with a priority and due date, find them with the status filter and activity-type panel, mark them done, and start a timed activity from one.
 - [Activities](Activities) — time the work you do with a start/stop timer and breaks, log time after the fact, and see your hours on the Dashboard.
 - [Data Backup](Backup) — download everything as one zip, import it on any instance, and undo an import.
+- [Upgrading to Postgres](Upgrading-To-Postgres) — what to do before upgrading from a SQLite release, how the one-time import works, backing up with `backup-db.sh`, and using your own Postgres.
 - [MCP Access](MCP) — connect an external AI agent such as Claude Desktop, generate and revoke access tokens, and what the agent can do once connected.
 
 Installation, Docker and environment variables are in the [project README](https://github.com/Gsync/jobsync#readme).
