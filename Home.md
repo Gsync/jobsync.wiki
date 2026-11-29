@@ -6,6 +6,7 @@ JobSync tracks job applications, resumes and the work you do around them. These 
 - [Jobs](Jobs) — add jobs manually or by pasting a posting into AI chat, move them through the status workflow, edit, filter, export and delete them.
 - [Job Timeline](Timeline) — record each stage of a hiring process with its date, link the interviewers, and build a prep list of the questions you expect.
 - [Interviews](Interviews) — every interview round across your jobs in one list, with filters and outcomes.
+- [Questions](Questions) — save interview questions with your answers, including code with syntax highlighting.
 - [Contacts](Contacts) — track recruiters, interviewers and references, link them to the jobs they touched, and record how you know them.
 - [Companies](Companies) — a company's details page with its jobs and contacts, watching a company, and why a company can't be deleted.
 - [Automations](Automations) — set up a scheduled search over Greenhouse, Lever and Ashby company boards, fill in the filters that make it work, and handle the jobs it discovers.
@@ -14,5 +15,7 @@ JobSync tracks job applications, resumes and the work you do around them. These 
 - [Data Backup](Backup) — download everything as one zip, import it on any instance, and undo an import.
 - [Upgrading to Postgres](Upgrading-To-Postgres) — what to do before upgrading from a SQLite release, running 1.2.0 once to import its data, backing up with `backup-db.sh`, and using your own Postgres.
 - [MCP Access](MCP) — connect an external AI agent such as Claude Desktop, generate and revoke access tokens, and what the agent can do once connected.
+- [JobSync API](Api) — add jobs from your own scripts with an access token, the fields and responses, and the rate limit.
+- [Browser Extension](Browser-Extension) — save the posting you are viewing to JobSync in one click, connect the extension, and fix a failed connection test.
 
 Installation, Docker and environment variables are in the [project README](https://github.com/Gsync/jobsync#readme).

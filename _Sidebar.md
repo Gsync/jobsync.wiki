@@ -5,6 +5,7 @@
 - [Jobs](Jobs)
 - [Job Timeline](Timeline)
 - [Interviews](Interviews)
+- [Questions](Questions)
 - [Contacts](Contacts)
 - [Companies](Companies)
 - [Automations](Automations)
@@ -13,3 +14,5 @@
 - [Data Backup](Backup)
 - [Upgrading to Postgres](Upgrading-To-Postgres)
 - [MCP Access](MCP)
+- [JobSync API](Api)
+- [Browser Extension](Browser-Extension)
