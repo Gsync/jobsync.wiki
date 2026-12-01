@@ -1,7 +1,5 @@
 # Browser Extension
 
-The browser extension is not on the Chrome Web Store yet. This page describes how it works once it is released.
-
 ## What does the browser extension do?
 
 It saves the job posting you are looking at to your own JobSync in one click. Click the extension's toolbar icon on a job page and a side panel opens with a form filled in from the page: title, company, location, workplace type, salary, job URL, status and description. Check the fields, click **Save**, and the panel gives you an **Open in JobSync** link to the new job.
@@ -9,6 +7,10 @@ It saves the job posting you are looking at to your own JobSync in one click. Cl
 The panel stays open while you move to the next posting, so you can go through several in a row. If you select text on the page before clicking the icon, that selection becomes the description.
 
 The extension talks only to your own JobSync address and reads a page only when you click its icon. Jobs it saves show "via Browser extension" in JobSync.
+
+## How do I install the browser extension?
+
+Install JobSync from the [Chrome Web Store](https://chromewebstore.google.com/detail/jobsync/ljdcjfppmgcgibojminkifofeeolhpmp) and click **Add to Chrome**. It works in Chrome and other Chromium browsers that can use Chrome Web Store extensions. After installing, pin the JobSync icon to the toolbar so it is one click away, then connect it to your JobSync as described below.
 
 ## How do I connect the browser extension to JobSync?
 
