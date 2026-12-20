@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Getting Started](Getting-Started)
+- [Account administration](Account)
 - [Jobs](Jobs)
 - [Job Timeline](Timeline)
 - [Interviews](Interviews)

@@ -2,7 +2,9 @@
 
 ## How do I create an account and sign in?
 
-Open the app and choose **Create Account** on the sign-in page, or go straight to `/signup`. JobSync accounts are local to your installation — there is no external identity provider and no email verification step, so the account you create is immediately usable. After signing up you land on the Dashboard at `/dashboard`. To sign in later, use `/signin` with the same email and password.
+Create the administrator at `/setup`. Anyone with access can claim a new installation, so keep it private until setup finishes or enable [setup protection](Account) before startup.
+
+Registration defaults to closed. Ask the administrator for an account or choose **Create Account** when registration is open. Local accounts need no email verification. Sign in at `/signin` to open the Dashboard. Repeated wrong passwords pause that email's sign-in for up to 15 minutes. Restarting JobSync lifts the pause.
 
 ## How do I connect an AI provider?
 
@@ -12,6 +14,8 @@ Ollama uses the default URL shown under **Settings → API Keys**. Enter a custo
 
 For oMLX, LM Studio, llama.cpp or vLLM, save the server's base URL under **Settings → API Keys → OpenAI-compatible**. From Docker, use `http://host.docker.internal:<port>` and configure the server to listen on the network (in LM Studio, enable **Serve on Local Network**). You can also set `OPENAI_COMPATIBLE_BASE_URL` on the JobSync server. If your model server requires a key, set `OPENAI_COMPATIBLE_API_KEY` alongside its matching base URL. After switching servers, select and save a model in **Settings → AI Provider** if the new server lists it under a different ID. Load the model with at least 16k context for chat. If the server ignores the app's thinking setting, its model preset controls thinking.
 
+A local server's base URL must use `http://` or `https://`, without `?`, `#` or a password. JobSync does not follow redirects, so save the address the server answers on.
+
 Select both a provider and a model for resume review, job matching, cover letters and chat. If a local model list is empty, check that JobSync can reach the server and that it lists a chat model.
 
 ## What do the AI chat header buttons do?
@@ -20,7 +24,7 @@ Hover over the buttons in the upper-right corner of AI chat to see what they do.
 
 ## What do the progress steps in AI chat mean?
 
-The **Selected tool** row shows the tool chosen for each call, such as `review_resume`. When the assistant adds a job, reviews a resume, matches a job or writes a cover letter, the chat lists each step as it happens: adding a job resolves details, checks for an existing job and saves; a review loads your resume, prepares its text, generates the review, extracts scores and saves it; a match or cover letter loads the job and resume, prepares their text, generates, and saves. Once the resume is chosen, its step names it — for example *Using resume "Senior FS" (default)* — and says why it was picked: your default, the one linked to the job, or the one you're viewing. A finished step shows a green ✓, the current step an orange spinner, and a step that failed or timed out a red ✗ or **Timed out.**; if you stop the reply or close the panel it shows **Interrupted.** in grey. A grey circle means the assistant stopped without anything breaking — it asked you to pick a resume, found the job already saved, or was busy with another analysis — and the card below says why. The steps stay in the conversation after a reload.
+The **Selected tool** row shows the tool chosen for each call, such as `review_resume`. When the assistant adds a job, reviews a resume, matches a job or writes a cover letter, the chat lists each step as it happens: adding a job resolves details, checks for an existing job and saves; a review loads your resume, prepares its text, generates the review, extracts scores and saves it; a match or cover letter loads the job and resume, prepares their text, generates, and saves. Once the resume is chosen, its step names it — for example *Using resume "Senior FS" (default)* — and says why it was picked: your default, the one linked to the job, or the one you're viewing. A finished step shows a green ✓, the current step an orange spinner, and a step that failed or timed out a red ✗ or **Timed out.**; if you stop the reply or close the panel it shows **Interrupted.** in grey. A grey circle means the assistant stopped without anything breaking — it asked you to pick a resume, found the job already saved, or was busy with another analysis — and the card below says why. The steps stay in the conversation after a reload. A review’s Section Feedback and ATS Compatibility start folded, and you can click either heading to expand it while the section is still being written.
 
 Click the title in the **Using resume** step to open that resume, even while the analysis is running.
 
@@ -28,11 +32,11 @@ A checked step that took at least one second also shows its duration in whole se
 
 ## How do I see how much AI I'm using?
 
-Open the avatar menu at the bottom of the sidebar and choose **AI Usage**. It shows the last 7 or 30 days: total tokens, how many AI calls were made, typical response time and time to the first visible word, and how many calls failed — broken down by provider, model and feature (Agent chat, Job match, Automations, Resume review, Cover letter, Resume import), with the last 50 calls at the bottom. A chat message counts as one call; a review, match or cover letter it starts is counted separately under its own feature, and its time is not added to the chat's. Failures are split into provider errors, timeouts, truncated answers and interrupted streams; calls you stopped yourself are shown but never counted as failures. An amber "near context limit" badge on an Ollama model means those calls filled at least 90% of the model's context window, where Ollama silently drops the oldest text. History is kept for 90 days and is not part of the data backup.
+Open the avatar menu at the bottom of the sidebar and choose **AI Usage**. It shows the last 7 or 30 days: total tokens, how many AI calls were made, typical response time and time to the first visible word, and how many calls failed — broken down by provider, model and feature (Agent chat, Job match, Automations, Resume review, Cover letter, Resume import, API match), with the last 50 calls at the bottom. A chat message counts as one call; a review, match or cover letter it starts is counted separately under its own feature, and its time is not added to the chat's. Failures are split into provider errors, timeouts, truncated answers and interrupted streams; calls you stopped yourself are shown but never counted as failures. An amber "near context limit" badge on an Ollama model means those calls filled at least 90% of the model's context window, where Ollama silently drops the oldest text. History is kept for 90 days and is not part of the data backup.
 
 ## How do I add my first job?
 
-Click **Jobs** in the sidebar, then the **Add Job** button in the top-right of the Jobs card. Job Title, Company, Job Location and Job Source are the fields you have to fill in yourself. Job Type, Workplace Type, Status, Due Date and Job Description are also required, but the form arrives with them already filled — Due Date three days out and Job Description the placeholder `N/A` — so you can change them but not leave them empty. Job URL, Salary Range, Date Applied, a resume, a cover letter and skills are the genuinely optional ones, and you can add them later.
+Click **Jobs** in the sidebar, then the **Add Job** button in the top-right of the Jobs card. Job Title, Company, Job Location and Job Source are the fields you have to fill in yourself. Job Type, Status, Due Date and Job Description are also required, but the form arrives with them already filled — Due Date three days out and Job Description the placeholder `N/A` — so you can change them but not leave them empty. Job URL, Salary Range, Date Applied, a resume, a cover letter and skills are the genuinely optional ones, and you can add them later.
 
 There is a faster route once an AI provider is set: click **Chat AI** in the header, paste the full text of a job posting into the chat, and the assistant extracts the details and shows you exactly what it found before anything is saved. Nothing is written until you approve it.
 
@@ -64,7 +68,7 @@ Click the ⚙ button (Set goals) at the bottom right of the Daily Goals calendar
 
 ## What is each area of the sidebar for?
 
-- **Dashboard** — summary cards: application counts, recent jobs and activities, weekly charts, and a quick-add card for the six kinds of record you create most.
+- **Dashboard** — summary cards: application counts, recent jobs with status counts and match scores below the Goal Calendar, recent activities with a 7-day summary below the Activity Calendar, weekly charts, and a quick-add card for the six kinds of record you create most.
 - **Jobs** — every job you are tracking, plus jobs discovered by automations.
 - **Interviews** — every interview round across your jobs in one list, with filters and outcomes.
 - **Automations** — scheduled searches that pull new postings in and score them against your resume.
@@ -72,9 +76,9 @@ Click the ⚙ button (Set goals) at the bottom right of the Daily Goals calendar
 - **Activities** — time you spend on your job hunt, timed with a start/stop timer or logged afterwards, optionally started from a task.
 - **Questions** — a question bank for interview preparation.
 - **Profile** — your resumes, contact information and the profile the AI features read from.
-- **Library** — the shared reference lists behind the dropdowns: Companies, Job Titles, Locations, Sources, Skills and Activity Types.
+- **Library** — the shared reference lists behind the dropdowns: Companies, Job Titles, Locations, Sources, Skills, Activity Types, Contacts, Roles and Stages.
 
-**Settings is not one of the entries above.** Open the avatar menu at the bottom of the sidebar instead, below the navigation list, and choose **Settings**. It holds AI Provider, API Keys, Appearance, Access Tokens and Data (backup, export and import). That same menu also has Notifications, AI Usage, Support and Logout.
+**Settings is not one of the entries above.** Open the avatar menu at the bottom of the sidebar instead, below the navigation list, and choose **Settings**. It holds AI Provider, API Keys, Appearance, Access Tokens, Data (backup, export and import) and Security, plus Administration for administrators. That same menu also has Notifications, AI Usage, Support, Wiki and Logout.
 
 ## Where do I find installation and Docker instructions?
 

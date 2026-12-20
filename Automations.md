@@ -21,11 +21,13 @@ Open **Automations** in the sidebar and click **Create Automation**. The wizard 
 
 At least one company is required. Everything else has a working default, but defaults alone will not give you good results.
 
-If you have built a watchlist, the company picker in step 2 shows a **Watched** group at the top listing the companies you watch on that automation's job board, with an **Add all watched** button that selects them in one click. Only companies on the matching board appear — a watchlist spanning all three providers contributes a different subset to each automation.
+In step 2, the company picker’s **Watched** group shows only companies you watch on this automation’s board. Click **Add all watched** to select them together. Use **Tab** to focus that button or a board link and **Enter** to activate it.
 
 ## Which companies can I track, and how many?
 
-Up to **25 companies** per automation. In the Search step, open the company picker and type a name — JobSync searches an indexed directory of known Greenhouse, Lever and Ashby boards for that provider and you tick the ones you want. The count next to the label shows how many of your 25 slots are used.
+Up to **25 companies** per automation. In the Search step, type a name to find and select indexed boards for the chosen provider (Greenhouse, Lever or Ashby). The picker shows how many slots you’ve used.
+
+Unblock companies before adding them.
 
 If a company is not in the directory, add it by hand: paste its board URL (for example `https://boards.greenhouse.io/acme` or `https://jobs.lever.co/acme`) or just its board token into the field below the picker, and press **+**. JobSync resolves it, checks the board really exists, and adds it as a chip. Remove any company with the **×** on its chip.
 
@@ -69,7 +71,7 @@ Listings only reach AI analysis if they are related to your search strongly enou
 
 ## When does it run, and can I run one now?
 
-An automation runs daily at the hour you chose, in the server's timezone, as long as its status is **active**. Open an automation to run it immediately with **Run Now** — manual runs are limited to **5 per hour**. A run in progress can be stopped with **Abort Run**.
+An automation runs daily at the hour you chose, in the server's timezone, as long as its status is **active**. Open an automation to run it immediately with **Run Now** — manual runs are limited to **5 per hour**. A run in progress can be stopped with **Abort Run**. If JobSync restarts mid-run, that run is marked failed and the automation waits for its next slot.
 
 The automation's page has three tabs: **Logs** (live output from the current or most recent run), **Discovered Jobs**, and **Run History** (past runs with counts and timings).
 
@@ -79,7 +81,7 @@ Every discovered job starts as **new**, with a due date three days from the day 
 
 - **Accept** — copies it into your tracked jobs, where it behaves like any job you added by hand.
 - **Dismiss** — marks it dismissed so it stops cluttering the list. It is not deleted.
-- **Analyze** — appears on listings that were saved without an AI score, and replaces the relevance score and breakdown with an AI match.
+- **Analyze** — appears on listings that were saved without an AI score, and replaces the relevance score and breakdown with an AI match. You can analyze up to 5 listings a minute, a limit shared with resume import.
 
 Click a job to open its details, including the AI match breakdown and, for unscored listings, the relevance breakdown that explains which of your titles and keywords it hit. The **Status** filter in the header narrows the list to new, accepted or dismissed, and **Clear** removes discovered jobs in bulk.
 
@@ -96,5 +98,7 @@ If an automation shows **Resume missing**, the resume it matched against was del
 The bell in the header tells you: it shows a count of unread notifications, red when something failed. The same count appears on **Notifications** in the account menu.
 
 Every finished run posts a summary of what it found, with a link to any new jobs; cancelled runs post nothing. A company board that could not be reached (removed, timed out or rate-limited) gets its own row, which comes back after each run until you fix it — **Edit watchlist** opens the automation's editor. If every board fails, the run is marked failed.
+
+Runs keep blocked boards in the automation, log why they were skipped, and list them in the notification.
 
 The **×** in the bell only hides a row, and **Clear all** hides every row at once; the Notifications page (**View all notifications**, or the account menu) still lists it. On the page, **×** and **Clear read** delete for good, after asking you to confirm. Notifications are kept for 30 days.
