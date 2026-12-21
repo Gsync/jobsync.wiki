@@ -17,6 +17,6 @@ JobSync tracks job applications, resumes and the work you do around them. These 
 - [Upgrading to Postgres](Upgrading-To-Postgres) — what to do before upgrading from a SQLite release, running 1.2.0 once to import its data, backing up with `backup-db.sh`, and using your own Postgres.
 - [MCP Access](MCP) — connect an external AI agent such as Claude Desktop, generate and revoke access tokens, and what the agent can do once connected.
 - [JobSync API](Api) — add jobs from your own scripts with an access token, the fields and responses, and the rate limit.
-- [Browser Extension](Browser-Extension) — save the posting you are viewing to JobSync in one click, connect the extension, and fix a failed connection test.
+- [Browser Extension](Browser-Extension) — match the posting you are viewing to your resume and save it to JobSync, connect the extension, and fix a failed connection test.
 
 Installation, Docker and environment variables are in the [project README](https://github.com/Gsync/jobsync#readme).
